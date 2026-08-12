@@ -103,6 +103,31 @@ contract DegenNFTVault {
     }
 
     /**
+     * @notice Returns a range of rescue records for easy server reading.
+     */
+    function getRescueRecordRange(uint256 startId, uint256 count)
+        external
+        view
+        returns (RescueRecord[] memory records)
+    {
+        if (startId == 0 || startId > totalRescued) {
+            return new RescueRecord[](0);
+        }
+
+        uint256 endId = startId + count - 1;
+        if (endId > totalRescued) {
+            endId = totalRescued;
+        }
+
+        uint256 resultCount = endId - startId + 1;
+        records = new RescueRecord[](resultCount);
+
+        for (uint256 i = 0; i < resultCount; i++) {
+            records[i] = rescueRecords[startId + i];
+        }
+    }
+
+    /**
      * @notice Batch rescues multiple NFTs in a single transaction.
      */
     function batchRescueNFT(
